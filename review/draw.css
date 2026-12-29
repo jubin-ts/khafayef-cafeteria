@@ -80,3 +80,4 @@ main a{color:var(--ink);font-weight:700}
 .wins b{font-size:19px;font-weight:800}.wins span{color:var(--mute);font-size:15px}
 #done:focus{outline:none;box-shadow:none}
 @media(min-width:640px){.stage{background:radial-gradient(circle at 50% 520px,var(--sun) 490px,transparent 491px)}}
+#done .send{font-size:18px;padding:0 16px;margin:8px 0 12px}

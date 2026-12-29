@@ -8,8 +8,8 @@
 <title>Khafayef Al Yasmeen: review and win AED 100</title>
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="draw.css?v=2">
-<script src="config.js"></script>
+<link rel="stylesheet" href="draw.css?v=3">
+<script src="config.js?v=3"></script>
 </head>
 <body>
 <div id="demo" role="note" hidden data-t="demo"></div>
@@ -36,7 +36,7 @@
     </fieldset>
     <fieldset>
       <legend data-t="tellTitle"></legend>
-      <div class="f"><label for="review" data-t="review"></label><textarea id="review" maxlength="1500" aria-describedby="e-review"></textarea><p class="err" id="e-review"></p></div>
+      <div class="f"><label for="review"><span data-t="review"></span> <small data-t="optional"></small></label><textarea id="review" maxlength="1500"></textarea></div>
       <div class="f"><label for="improve"><span data-t="improve"></span> <small data-t="optional"></small></label><textarea id="improve" maxlength="1500"></textarea></div>
     </fieldset>
     <fieldset>
@@ -69,6 +69,7 @@
     <p data-t="doneText"></p>
     <div class="tick"><span data-t="entryNo"></span><bdi id="entry"></bdi><span id="doneDate"></span></div>
     <p data-t="keep"></p>
+    <button type="button" class="send" id="another" data-t="another"></button>
     <p><a href="winners.html" data-t="winners"></a></p>
   </section>
 </main>
@@ -82,7 +83,7 @@ en: {
   demo:'Preview only. Reviews are not being saved yet.',
   title:'Tell us how it was. <b>Win an AED 100 food voucher.</b>',
   intro:'Your review goes straight to our team, so we can improve our food and our place.',
-  date:d=>`This draw closes at the end of ${d}.`,
+  date:(d,c)=>`Next draw: ${d}. Enter by the end of ${c}.`,
   rateTitle:'Rate your visit', type:'Order type', 'Dine-in':'Dine-in', Takeaway:'Takeaway', Delivery:'Delivery',
   food:'Food', service:'Service', place:'Our place', placeD:'Delivery',
   star:(n)=>`${n} out of 5`,
@@ -93,20 +94,20 @@ en: {
   consent:'I agree to the <a href="terms.html" target="_blank">terms and conditions</a>. Khafayef may use my details for this review and the draw, and show my first name and initial on its website if I win.',
   terms:'Read the full terms and conditions', winners:'See the winners',
   rulesTitle:'Draw rules',
-  rules:[`A new draw runs every ${KY.days} days. One winner gets an AED 100 voucher for any food or drink on our menu.`,'Use a bill from Khafayef Al Yasmeen, Ajman, dated within the last 10 days. Each bill can be entered once.','The winner is picked at random. Good or bad, your rating does not change your chance.','We check the bill, contact the winner by phone or email, then show their first name and entry number on our winners page.','The voucher is valid for 30 days, at Khafayef Al Yasmeen only.','Your review is private. We do not publish it.'],
+  rules:[`A new draw runs every ${KY.days} days. One winner gets an AED 100 voucher for any food or drink on our menu.`,'Use a bill from Khafayef Al Yasmeen, Ajman, dated within the last 10 days. Everyone at the table can enter with the same bill, once per person.','The winner is picked at random. Good or bad, your rating does not change your chance.','We check the bill, contact the winner by phone or email, then show their first name and entry number on our winners page.','The voucher is valid for 10 days from the draw date, at Khafayef Al Yasmeen only. It can be used once, and any unused amount is cancelled.','Your review is private. We do not publish it.'],
   permit:n=>`Promotion permit no. ${n}`,
   send:'Send review and enter', sending:'Sending',
   doneTitle:'Thank you. You’re in the draw.', doneText:'Our team will read your review.',
-  entryNo:'Your entry number', closes:d=>`Draw closes at the end of ${d}`, keep:'Take a screenshot of this number and keep your bill. If you win, we’ll contact you by phone or email and show your entry number on our winners page.',
+  entryNo:'Your entry number', closes:d=>`Draw date: ${d}`, another:'Add a review for another person at the table', keep:'Take a screenshot of this number and keep your bill. If you win, we’ll contact you by phone or email and show your entry number on our winners page.',
   foot:'Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman. Open 24/7.',
-  err:{type:'Choose how you ordered.',ratings:'Give stars to all three.',review:'Write a few words about your visit.',photo:'Add a photo of your bill.',photoBad:'We couldn’t open that photo. Take a new one, or choose a JPG or PNG.',name:'Enter your name.',phone:'Enter a mobile number like 050 123 4567. For numbers outside the UAE, start with + and the country code.',email:'Enter an email like name@example.com.',consent:'Tick the box to agree and enter the draw.',
-    fix:'Check the parts marked in red.',duplicate:'This bill photo has already been entered. Each bill can be used once.',limit:'This number has reached today’s limit of entries. You can enter again tomorrow.',net:'Your review was not sent. Check your internet and press the button again. Your answers are still here.'}
+  err:{type:'Choose how you ordered.',ratings:'Give stars to all three.',photo:'Add a photo of your bill.',photoBad:'We couldn’t open that photo. Take a new one, or choose a JPG or PNG.',name:'Enter your name.',phone:'Enter a mobile number like 050 123 4567. For numbers outside the UAE, start with + and the country code.',email:'Enter an email like name@example.com.',consent:'Tick the box to agree and enter the draw.',
+    fix:'Check the parts marked in red.',duplicate:'You have already entered with this bill. Another person at your table can enter with their own name, phone number and email.',limit:'This number has reached today’s limit of entries. You can enter again tomorrow.',net:'Your review was not sent. Check your internet and press the button again. Your answers are still here.'}
 },
 ar: {
   demo:'معاينة فقط. لا يتم حفظ التقييمات بعد.',
   title:'أخبرنا عن تجربتك <b>واربح قسيمة طعام بقيمة 100 درهم</b>',
   intro:'يصل تقييمك مباشرة إلى فريقنا لنحسّن طعامنا ومكاننا.',
-  date:d=>`يُغلق هذا السحب في نهاية يوم ${d}.`,
+  date:(d,c)=>`السحب القادم: ${d}. شارك قبل نهاية يوم ${c}.`,
   rateTitle:'قيّم زيارتك', type:'نوع الطلب', 'Dine-in':'في المطعم', Takeaway:'سفري', Delivery:'توصيل',
   food:'الطعام', service:'الخدمة', place:'المكان', placeD:'التوصيل',
   star:(n)=>`${n} من 5`,
@@ -117,14 +118,14 @@ ar: {
   consent:'أوافق على <a href="terms.html" target="_blank">الشروط والأحكام</a>. يجوز لخفايف استخدام بياناتي لهذا التقييم والسحب، ونشر اسمي الأول والحرف الأول من اسم عائلتي على موقعها إذا فزت.',
   terms:'اقرأ الشروط والأحكام كاملة', winners:'شاهد الفائزين',
   rulesTitle:'شروط السحب',
-  rules:['يُجرى سحب جديد كل 10 أيام، ويحصل فائز واحد على قسيمة بقيمة 100 درهم لأي طعام أو مشروب من قائمتنا.','استخدم فاتورة من خفايف الياسمين، عجمان، صادرة خلال آخر 10 أيام. تُستخدم كل فاتورة مرة واحدة فقط.','يتم اختيار الفائز عشوائياً، ولا يؤثر تقييمك على فرصتك سواء كان إيجابياً أو سلبياً.','نتحقق من الفاتورة ونتواصل مع الفائز بالهاتف أو البريد الإلكتروني، ثم ننشر اسمه الأول ورقم مشاركته في صفحة الفائزين.','القسيمة صالحة لمدة 30 يوماً وفي خفايف الياسمين فقط.','تقييمك خاص ولا ننشره.'],
+  rules:['يُجرى سحب جديد كل 10 أيام، ويحصل فائز واحد على قسيمة بقيمة 100 درهم لأي طعام أو مشروب من قائمتنا.','استخدم فاتورة من خفايف الياسمين، عجمان، صادرة خلال آخر 10 أيام. يمكن لكل من على الطاولة المشاركة بالفاتورة نفسها، مرة واحدة لكل شخص.','يتم اختيار الفائز عشوائياً، ولا يؤثر تقييمك على فرصتك سواء كان إيجابياً أو سلبياً.','نتحقق من الفاتورة ونتواصل مع الفائز بالهاتف أو البريد الإلكتروني، ثم ننشر اسمه الأول ورقم مشاركته في صفحة الفائزين.','القسيمة صالحة لمدة 10 أيام من تاريخ السحب وفي خفايف الياسمين فقط. تُستخدم مرة واحدة ويُلغى أي مبلغ متبقٍ.','تقييمك خاص ولا ننشره.'],
   permit:n=>`رقم تصريح الحملة: ${n}`,
   send:'أرسل التقييم وادخل السحب', sending:'جارٍ الإرسال',
   doneTitle:'شكراً لك. أنت الآن في السحب.', doneText:'سيقرأ فريقنا تقييمك.',
-  entryNo:'رقم مشاركتك', closes:d=>`يُغلق السحب في نهاية يوم ${d}`, keep:'التقط صورة للشاشة واحتفظ بالفاتورة. إذا فزت فسنتواصل معك بالهاتف أو البريد الإلكتروني وننشر رقم مشاركتك في صفحة الفائزين.',
+  entryNo:'رقم مشاركتك', closes:d=>`موعد السحب: ${d}`, another:'أضف تقييماً لشخص آخر على الطاولة', keep:'التقط صورة للشاشة واحتفظ بالفاتورة. إذا فزت فسنتواصل معك بالهاتف أو البريد الإلكتروني وننشر رقم مشاركتك في صفحة الفائزين.',
   foot:'خفايف كافتيريا ومطعم، الياسمين، عجمان. مفتوح 24 ساعة.',
-  err:{type:'اختر نوع الطلب.',ratings:'أعطِ نجوماً للثلاثة.',review:'اكتب بضع كلمات عن زيارتك.',photo:'أضف صورة الفاتورة.',photoBad:'تعذّر فتح الصورة. التقط صورة جديدة أو اختر صورة JPG أو PNG.',name:'أدخل اسمك.',phone:'أدخل رقم هاتف متحرك مثل 0501234567. للأرقام خارج الإمارات ابدأ بعلامة + ورمز الدولة.',email:'أدخل بريداً إلكترونياً مثل name@example.com.',consent:'ضع علامة في المربع لدخول السحب.',
-    fix:'راجع الأجزاء المحددة بالأحمر.',duplicate:'تم استخدام صورة هذه الفاتورة من قبل. تُستخدم كل فاتورة مرة واحدة.',limit:'وصل هذا الرقم إلى الحد اليومي للمشاركات. يمكنك المشاركة غداً.',net:'لم يُرسل تقييمك. تحقق من الإنترنت واضغط الزر مرة أخرى. إجاباتك ما زالت محفوظة هنا.'}
+  err:{type:'اختر نوع الطلب.',ratings:'أعطِ نجوماً للثلاثة.',photo:'أضف صورة الفاتورة.',photoBad:'تعذّر فتح الصورة. التقط صورة جديدة أو اختر صورة JPG أو PNG.',name:'أدخل اسمك.',phone:'أدخل رقم هاتف متحرك مثل 0501234567. للأرقام خارج الإمارات ابدأ بعلامة + ورمز الدولة.',email:'أدخل بريداً إلكترونياً مثل name@example.com.',consent:'ضع علامة في المربع لدخول السحب.',
+    fix:'راجع الأجزاء المحددة بالأحمر.',duplicate:'لقد شاركت بهذه الفاتورة من قبل. يمكن لشخص آخر على طاولتك المشاركة باسمه ورقم هاتفه وبريده الإلكتروني.',limit:'وصل هذا الرقم إلى الحد اليومي للمشاركات. يمكنك المشاركة غداً.',net:'لم يُرسل تقييمك. تحقق من الإنترنت واضغط الزر مرة أخرى. إجاباتك ما زالت محفوظة هنا.'}
 }};
 
 const $ = id => document.getElementById(id);
@@ -143,14 +144,14 @@ RATES.forEach(k => $('ratings').insertAdjacentHTML('beforeend',
   [1,2,3,4,5].map(n => `<label><input type="radio" name="${k}" value="${n}">${STAR}</label>`).join('') + '</div></div>'));
 const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
 
-const closing = () => KY.day(KY.current(), true, lang);
+const drawDay = close => KY.day(KY.current(), lang, close);
 function paint(){
   const t = T[lang];
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'; $('lang').lang = lang === 'ar' ? 'en' : 'ar';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
   document.querySelectorAll('[data-h]').forEach(e => e.innerHTML = t[e.dataset.h]);
-  $('date').textContent = t.date(closing()); $('doneDate').textContent = t.closes(closing());
+  $('date').textContent = t.date(drawDay(), drawDay(true)); $('doneDate').textContent = t.closes(drawDay());
   $('type').setAttribute('aria-label', t.type);
   RATES.forEach(k => { $('l-' + k).textContent = k === 'place' && val('type') === 'Delivery' ? t.placeD : t[k];
     document.querySelectorAll(`input[name=${k}]`).forEach(i => i.setAttribute('aria-label', t.star(i.value))); });
@@ -159,7 +160,7 @@ function paint(){
   $('dropS').textContent = photoState === 'busy' ? '' : photo ? t.change : t.addS;
   $('photo').setAttribute('aria-label', t.add);
   $('send').textContent = busy ? t.sending : t.send;
-  ['type','ratings','review','photo','name','phone','email','consent'].forEach(k => {
+  ['type','ratings','photo','name','phone','email','consent'].forEach(k => {
     $('e-' + k).textContent = errors[k] ? t.err[errors[k]] : '';
     const f = $(k); if (f && f.matches('input,textarea')) f.toggleAttribute('aria-invalid', !!errors[k]), errors[k] && f.setAttribute('aria-invalid', 'true'); });
   $('msg').textContent = errors.form ? t.err[errors.form] : '';
@@ -174,7 +175,7 @@ $('form').addEventListener('change', e => {
   if (RATES.includes(n) && RATES.every(val)) clear('ratings');
   if (e.target.id === 'consent') clear('consent');
 });
-['review','name','phone','email'].forEach(k => $(k).addEventListener('input', () => clear(k)));
+['name','phone','email'].forEach(k => $(k).addEventListener('input', () => clear(k)));
 
 /* bill photo: shrink on the phone so it uploads quickly */
 $('photo').onchange = async e => {
@@ -204,7 +205,6 @@ $('form').onsubmit = async e => {
   errors = {};
   if (!val('type')) errors.type = 'type';
   if (!RATES.every(val)) errors.ratings = 'ratings';
-  if ($('review').value.trim().length < 3) errors.review = 'review';
   if (!photo) errors.photo = 'photo';
   if ($('name').value.trim().length < 2) errors.name = 'name';
   if (!phoneOk($('phone').value)) errors.phone = 'phone';
@@ -228,6 +228,13 @@ $('form').onsubmit = async e => {
   if (r.error === 'invalid' && T.en.err[r.field]) { errors[r.field] = r.field; errors.form = 'fix'; }
   else errors.form = T.en.err[r.error] ? r.error : 'net';
   paint();
+};
+/* next person at the same table: keep the bill photo and order type, clear the rest */
+$('another').onclick = () => {
+  ['review','improve','name','phone','email'].forEach(k => $(k).value = '');
+  RATES.forEach(k => document.querySelectorAll(`input[name=${k}]`).forEach(i => { i.checked = false; i.parentNode.classList.remove('on'); }));
+  $('consent').checked = false; errors = {}; sid = newId();
+  $('done').hidden = true; $('form').hidden = false; paint(); $('form').scrollIntoView({block:'start'});
 };
 $('demo').hidden = !!ENDPOINT;
 paint();

@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <title>Khafayef: winners</title>
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="draw.css?v=2">
-<script src="config.js"></script>
+<link rel="stylesheet" href="draw.css?v=3">
+<script src="config.js?v=3"></script>
 </head>
 <body>
 <div id="demo" role="note" hidden data-t="demo"></div>
@@ -34,21 +34,21 @@ const $ = id => document.getElementById(id);
 let lang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
 try { lang = localStorage.getItem('ky-lang') || lang; } catch (e) {}
 const T = {
-en: {demo:'Preview only. The names here are samples.', title:'Our winners', sub:'One guest wins an AED 100 food voucher every 10 days.', past:'All winners', load:'Loading', none:'Who will be first?', noneSub:d => `The current draw closes at the end of ${d}.`,
- fail:'Winners can’t be shown right now', failSub:'Check your internet and open the page again.', won:n => `Winner of draw ${n}`, entry:'Entry', range:(a, b) => `${a} to ${b}`, enter:'Review your visit and enter', terms:'Terms and conditions', foot:'Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman. Open 24/7.'},
-ar: {demo:'معاينة فقط. الأسماء هنا أمثلة.', title:'الفائزون', sub:'كل 10 أيام يفوز ضيف واحد بقسيمة طعام بقيمة 100 درهم.', past:'جميع الفائزين', load:'جارٍ التحميل', none:'من سيكون الأول؟', noneSub:d => `يُغلق السحب الحالي في نهاية يوم ${d}.`,
- fail:'تعذّر عرض الفائزين الآن', failSub:'تحقق من الإنترنت وافتح الصفحة مرة أخرى.', won:n => `الفائز في السحب ${n}`, entry:'رقم المشاركة', range:(a, b) => `${a} إلى ${b}`, enter:'قيّم زيارتك وادخل السحب', terms:'الشروط والأحكام', foot:'خفايف كافتيريا ومطعم، الياسمين، عجمان. مفتوح 24 ساعة.'}
+en: {demo:'Preview only. The names here are samples.', title:'Our winners', sub:'One guest wins an AED 100 food voucher every 10 days.', past:'All winners', load:'Loading', none:'Who will be first?', noneSub:d => `Next draw: ${d}`,
+ fail:'Winners can’t be shown right now', failSub:'Check your internet and open the page again.', won:d => `Winner of the ${d} draw`, entry:'Entry', drawn:d => `Draw on ${d}`, enter:'Review your visit and enter', terms:'Terms and conditions', foot:'Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman. Open 24/7.'},
+ar: {demo:'معاينة فقط. الأسماء هنا أمثلة.', title:'الفائزون', sub:'كل 10 أيام يفوز ضيف واحد بقسيمة طعام بقيمة 100 درهم.', past:'جميع الفائزين', load:'جارٍ التحميل', none:'من سيكون الأول؟', noneSub:d => `السحب القادم: ${d}`,
+ fail:'تعذّر عرض الفائزين الآن', failSub:'تحقق من الإنترنت وافتح الصفحة مرة أخرى.', won:d => `الفائز في سحب ${d}`, entry:'رقم المشاركة', drawn:d => `سحب ${d}`, enter:'قيّم زيارتك وادخل السحب', terms:'الشروط والأحكام', foot:'خفايف كافتيريا ومطعم، الياسمين، عجمان. مفتوح 24 ساعة.'}
 };
 let list = null, failed = false;
 function paint() {
   base(); const t = T[lang], w = list && list[0]; document.title = 'Khafayef: ' + t.title;
   $('who').textContent = failed ? t.fail : !list ? t.load : w ? w.name : t.none;
-  $('l1').textContent = w ? t.won(w.draw) : '';
-  $('l2').textContent = failed ? t.failSub : !list ? '' : w ? t.entry + ' ' : t.noneSub(KY.day(KY.current(), true, lang));
+  $('l1').textContent = w ? t.won(KY.day(w.draw, lang)) : '';
+  $('l2').textContent = failed ? t.failSub : !list ? '' : w ? t.entry + ' ' : t.noneSub(KY.day(KY.current(), lang));
   if (w) { const b = document.createElement('bdi'); b.textContent = w.entry; $('l2').append(b); }
   $('all').hidden = !(list && list.length > 1); $('wins').textContent = '';
   (list || []).forEach(x => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'), e = document.createElement('bdi');
-    b.dir = 'auto'; b.textContent = x.name; e.textContent = x.entry; s.append(t.range(KY.day(x.draw, false, lang), KY.day(x.draw, true, lang)) + ', ', e); li.append(b, s); $('wins').append(li); });
+    b.dir = 'auto'; b.textContent = x.name; e.textContent = x.entry; s.append(t.drawn(KY.day(x.draw, lang)) + ', ', e); li.append(b, s); $('wins').append(li); });
 }
 KY.winners().then(l => { list = l; }, () => { failed = true; }).then(paint);
 $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('ky-lang', lang); } catch (e) {} paint(); };
