@@ -16,12 +16,12 @@
  * If you edit this file later: Deploy > Manage deployments > Edit > New version.
  */
 
-// First day of the first draw (UAE time) and length of each draw.
+// Date of the first draw (UAE time) and days between draws. Entries close at midnight before each draw date.
 // Keep these the same as in review/config.js.
-var START_DATE = '2027-01-01';
+var FIRST_DRAW = '2027-01-15';
 var DRAW_DAYS = 10;
 var VOUCHER_AED = 100;
-var VOUCHER_DAYS = 30;
+var VOUCHER_DAYS = 10; // counted from the day the winner is drawn and confirmed
 
 var SHEET = 'Reviews';
 var DASH = 'Dashboard';
@@ -75,7 +75,6 @@ function saveReview_(d) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad_('email');
   if (!type) return bad_('type');
   if (!food || !service || !place) return bad_('ratings');
-  if (review.length < 3) return bad_('review');
   if (d.consent !== true) return bad_('consent');
   if (!sid) return bad_('sid');
 
@@ -93,7 +92,8 @@ function saveReview_(d) {
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       if (r[COL.sid] === sid) return { ok: true, entry: r[COL.entry], draw: r[COL.draw] }; // retry of the same send
-      if (r[COL.hash] === hash) return { ok: false, error: 'duplicate' };
+      // Everyone at a table may use the same bill, but each person only once.
+      if (r[COL.hash] === hash && (r[COL.phone] === phone || r[COL.email] === email)) return { ok: false, error: 'duplicate' };
       if (r[COL.phone] === phone && day_(new Date(r[COL.time])) === today) count++;
     }
     if (count >= MAX_PER_DAY) return { ok: false, error: 'limit' };
@@ -179,12 +179,12 @@ function dashboard_(ss) {
   d.getRange('C7:E9').setNumberFormat('0.0');
 
   // One row per draw, a year ahead
-  d.getRange('A11:H11').setValues([['Draw', 'First day', 'Last day', 'Entries', 'Food', 'Service', 'Place / delivery', 'Winner']]);
+  d.getRange('A11:H11').setValues([['Draw', 'Draw date', 'Entries close', 'Entries', 'Food', 'Service', 'Place / delivery', 'Winner']]);
   head('A11:H11');
   var n = 36, vals = [], f = [];
   for (var i = 1; i <= n; i++) {
     var r = 11 + i;
-    vals.push([i, start_(i), new Date(start_(i + 1).getTime() - 12 * 3600000)]);
+    vals.push([i, new Date(date_(i).getTime() + 12 * 3600000), new Date(date_(i).getTime() - 12 * 3600000)]);
     f.push(['=COUNTIF(Reviews!B2:B,A' + r + ')',
       '=IFERROR(AVERAGEIF(Reviews!B2:B,A' + r + ',Reviews!H2:H),"")',
       '=IFERROR(AVERAGEIF(Reviews!B2:B,A' + r + ',Reviews!I2:I),"")',
@@ -218,8 +218,8 @@ function drawList() {
     var mine = rows.filter(function (r) { return Number(r[COL.draw]) === n; });
     out.push({
       n: n, open: n === cur,
-      from: Utilities.formatDate(start_(n), TZ, 'd MMM'),
-      to: Utilities.formatDate(new Date(start_(n + 1).getTime() - 1), TZ, 'd MMM yyyy'),
+      on: Utilities.formatDate(date_(n), TZ, 'd MMM yyyy'),
+      to: Utilities.formatDate(new Date(date_(n).getTime() - 1), TZ, 'd MMM yyyy'),
       entries: mine.filter(function (r) { return r[COL.status] !== 'Invalid bill' && r[COL.status] !== 'Not claimed'; }).length,
       picked: pick_(mine, rows)
     });
@@ -295,7 +295,7 @@ function voucher_(code, use) {
       if (r[COL.used]) return { ok: false, text: 'Already used on ' + Utilities.formatDate(new Date(r[COL.used]), TZ, 'd MMM yyyy, h:mm a') + '.' };
       if (new Date(r[COL.until]) < new Date()) return { ok: false, text: 'Expired on ' + Utilities.formatDate(new Date(r[COL.until]), TZ, 'd MMM yyyy') + '.' };
       if (use) set_(sh, rows, i, COL.used, new Date());
-      return { ok: true, text: 'AED ' + VOUCHER_AED + ' for ' + r[COL.name] + ', ' + r[COL.phone] + '. Check that the phone number matches.' };
+      return { ok: true, text: 'AED ' + VOUCHER_AED + ' for ' + r[COL.name] + ', ' + r[COL.phone] + '. Check that the phone number matches. One use only: any unused amount is cancelled.' };
     }
     return { ok: false, text: 'No voucher has this code. Check the spelling.' };
   });
@@ -312,6 +312,8 @@ function person_(r, rows) {
     bill: r[COL.bill], when: Utilities.formatDate(new Date(r[COL.time]), TZ, 'd MMM, h:mm a'),
     status: r[COL.status], code: r[COL.code], web: r[COL.web] === 'Yes', used: !!r[COL.used],
     until: r[COL.until] ? Utilities.formatDate(new Date(r[COL.until]), TZ, 'd MMM yyyy') : '', site: publicName_(r[COL.name]), arabic: r[COL.lang] === 'Arabic',
+    table: rows.filter(function (o) { return o[COL.hash] === r[COL.hash] && o[COL.entry] !== r[COL.entry]; })
+      .map(function (o) { return o[COL.name] + ' (' + o[COL.phone] + ')'; }),
     others: rows.filter(function (o) {
       return o[COL.phone] === r[COL.phone] && o[COL.draw] === r[COL.draw] && o[COL.entry] !== r[COL.entry];
     }).map(function (o) { return { entry: o[COL.entry], bill: o[COL.bill] }; })
@@ -359,8 +361,8 @@ function rows_(sh) {
   var n = sh.getLastRow() - 1;
   return n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
 }
-function start_(n) { return new Date(new Date(START_DATE + 'T00:00:00+04:00').getTime() + (n - 1) * DRAW_DAYS * 86400000); }
-function drawNo_(date) { return Math.max(1, Math.floor((date.getTime() - start_(1).getTime()) / (DRAW_DAYS * 86400000)) + 1); }
+function date_(n) { return new Date(new Date(FIRST_DRAW + 'T00:00:00+04:00').getTime() + (n - 1) * DRAW_DAYS * 86400000); }
+function drawNo_(date) { return Math.max(1, Math.floor((date.getTime() - date_(1).getTime()) / (DRAW_DAYS * 86400000)) + 2); }
 function day_(date) { return Utilities.formatDate(date, TZ, 'yyyy-MM-dd'); }
 function clean_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max); }
 function t_(v) { return v ? "'" + v : ''; }
@@ -400,14 +402,15 @@ function fail(e){$('big').textContent='Something went wrong';$('sub').textConten
 function call(fn,ok){return function(x,y){google.script.run.withFailureHandler(fail).withSuccessHandler(ok)[fn](x,y)}}
 function load(keep){google.script.run.withFailureHandler(fail).withSuccessHandler(function(l){
   list=l;var s=$('sel'),v=keep||(l[1]&&!(l[1].picked&&l[1].picked.status==='Winner')?l[1].n:l[0].n);s.textContent='';
-  l.forEach(function(d){var o=el('option','Draw '+d.n+': '+d.from+' to '+d.to+' ('+d.entries+' entries)');o.value=d.n;s.appendChild(o)});
+  l.forEach(function(d){var o=el('option','Draw '+d.n+': '+d.on+' ('+d.entries+' entries)');o.value=d.n;s.appendChild(o)});
   s.value=v;show()}).drawList()}
 function cur(){return list.filter(function(d){return d.n==$('sel').value})[0]}
 function show(){var d=cur(),a=$('act');a.textContent='';
   if(d.picked)return person(d.picked);
   $('big').textContent=d.entries?d.entries+(d.entries===1?' entry':' entries'):'No entries yet';
-  $('sub').textContent=d.open?'Still open until the end of '+d.to:'Closed and ready to draw';
-  if(d.entries)a.appendChild(el('button',d.open?'Draw early anyway':'Pick the winner','go',spin))}
+  $('sub').textContent=d.open?'Entries close at the end of '+d.to+'. Draw date '+d.on:'Closed and ready to draw';
+  if(d.entries){var g=el('button',d.open?'Draw before the date':'Pick the winner',d.open?'':'go',function(){
+    if(d.open&&!g.dataset.sure){g.dataset.sure=1;g.textContent='People can still enter. Draw now anyway?';return}spin()});a.appendChild(g)}}
 function spin(){var d=cur();$('act').textContent='';$('sel').disabled=true;$('sub').textContent='Drawing';
   var t=setInterval(function(){$('big').textContent='KY'+d.n+'-'+Math.random().toString(36).slice(2,7).toUpperCase()},70),t0=Date.now();
   google.script.run.withFailureHandler(function(e){clearInterval(t);$('sel').disabled=false;fail(e)}).withSuccessHandler(function(p){
@@ -418,12 +421,13 @@ function person(p){var a=$('act');a.textContent='';$('big').textContent=p.name;
   $('sub').textContent=p.entry+', entered '+p.when;
   a.appendChild(el('p',p.phone+'   '+p.email));
   var r=el('div','','row');a.appendChild(r);r.appendChild(link('Open bill photo',p.bill));
+  if(p.table.length)a.appendChild(el('p','Same bill photo also entered by: '+p.table.join(', ')+'. Check the bill fits this many people.'));
   if(p.others.length){a.appendChild(el('p','This number has '+p.others.length+' other '+(p.others.length===1?'entry':'entries')+' in this draw. Check they are different bills:'));
     var o=el('div','','row');p.others.forEach(function(x){o.appendChild(link(x.entry,x.bill))});a.appendChild(o)}
   if(p.status==='Winner'){
     a.appendChild(el('p','Voucher '+p.code+', AED 100, valid until '+p.until+(p.used?'. Already used.':'.')));
-    var en='Congratulations '+p.name+'! You won an AED 100 food voucher in the Khafayef Al Yasmeen draw (entry '+p.entry+'). Voucher code: '+p.code+'. Use it for any food or drink on our menu until '+p.until+'. Show this message at Khafayef Al Yasmeen. Terms: khafayefcafeteria.ae/review/terms.html';
-    var ar='مبروك '+p.name+'! فزت بقسيمة طعام بقيمة 100 درهم في سحب خفايف الياسمين (رقم المشاركة '+p.entry+'). رمز القسيمة: '+p.code+'. استخدمها لأي طعام أو مشروب من قائمتنا حتى '+p.until+'. أبرز هذه الرسالة في خفايف الياسمين.';
+    var en='Congratulations '+p.name+'! You won an AED 100 food voucher in the Khafayef Al Yasmeen draw (entry '+p.entry+'). Voucher code: '+p.code+'. Use it for any food or drink on our menu until the end of '+p.until+'. It can be used once, for one bill, and any unused amount is cancelled. Show this message at Khafayef Al Yasmeen. Terms: khafayefcafeteria.ae/review/terms.html';
+    var ar='مبروك '+p.name+'! فزت بقسيمة طعام بقيمة 100 درهم في سحب خفايف الياسمين (رقم المشاركة '+p.entry+'). رمز القسيمة: '+p.code+'. استخدمها لأي طعام أو مشروب من قائمتنا حتى نهاية يوم '+p.until+'. تُستخدم مرة واحدة ولفاتورة واحدة، ويُلغى أي مبلغ متبقٍ. أبرز هذه الرسالة في خفايف الياسمين.';
     r.appendChild(link('Send voucher on WhatsApp','https://wa.me/'+p.phone.replace('+','')+'?text='+encodeURIComponent(p.arabic?ar+'\\n\\n'+en:en+'\\n\\n'+ar),'go'));
     a.appendChild(el('p',p.web?'On the website as: '+p.site+' (can take 5 minutes to appear)':'Not on the website yet. It will show as: '+p.site));
     var w=el('div','','row');a.appendChild(w);
