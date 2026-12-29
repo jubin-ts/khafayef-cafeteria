@@ -1,6 +1,7 @@
 /* Settings for the review draw. The home pages, review page and winners page all read this file. */
 window.KY = {
-  endpoint: '',            // Apps Script web app URL (ends in /exec). Empty = the draw is not live yet.
+  // Apps Script web app that saves reviews to the Khafayef Google Sheet. Empty = the draw is not live.
+  endpoint: 'https://script.google.com/macros/s/AKfycbxdpayJCRgUiFQHA683jJjqI5p0Ot5Ubbanv1YS9Q9b14LZzGdpmbS_RfRmb_yP4ZyQjw/exec',
   start: '2027-01-01',     // first day of draw 1 (UAE). Keep the same as START_DATE in the script.
   days: 10,                // length of each draw. Keep the same as DRAW_DAYS in the script.
   permit: '',              // promotion permit number, shown in the terms when filled in
