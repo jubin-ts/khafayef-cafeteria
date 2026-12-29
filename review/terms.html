@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<title>Khafayef: terms and conditions</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="draw.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div id="demo" role="note" hidden data-t="demo"></div>
+<header>
+  <div class="w">
+    <div class="bar">
+      <a href="../"><img src="logo.webp" alt="Khafayef" width="76" height="76"></a>
+      <button type="button" id="lang"></button>
+    </div>
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+  </div>
+  <svg class="ridge" viewBox="0 0 600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 74V58C60 50 92 30 128 30c22 0 26 14 48 9C222 28 262 4 300 4c40 0 84 38 128 40 24 1 32-12 54-12 36 0 70 24 118 30v12Z"/></svg>
+</header>
+<main class="w"><div class="terms" id="terms"></div><a class="send cta" href="./" data-t="enter"></a></main>
+<footer><div class="w"><span data-t="foot"></span> <a href="tel:+971507030641"><bdi>050 703 0641</bdi></a></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+let lang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
+try { lang = localStorage.getItem('ky-lang') || lang; } catch (e) {}
+const T = {
+en: {demo:'Preview only. The draw is not live yet.', title:'Terms and conditions', sub:'Review draw for an AED 100 food voucher', enter:'Write a review', permit:n => `Promotion permit no. ${n}.`, foot:'Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman. Open 24/7.',
+ s:[
+ ['The draw',['The draw is run by Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman (“Khafayef”, “we”).','A new draw starts every 10 days. The review page shows when the current draw closes. All times are UAE time.','Each draw has one winner, who gets one food voucher worth AED 100.','We run the draw subject to approval from the Department of Economic Development in Ajman and follow its instructions.']],
+ ['How to enter',['Scan our QR code or open the review page. Fill in your name, phone number, email, ratings and review, and add a photo of your bill.','You need a bill from Khafayef Al Yasmeen dated within the 10 days before you enter. There is no separate charge to enter.','Each bill can be entered once. You can enter again with a new bill, up to 3 entries a day.','You must be 18 or older. Khafayef staff and their immediate family cannot enter.','We do not accept entries with false details, or with a bill that is unreadable, edited or already used.']],
+ ['Choosing the winner',['After a draw closes, we pick one valid entry at random. Every valid entry has the same chance.','Your rating and your comments do not affect your chance.','We contact the winner by phone, WhatsApp or email. The winner may need to show the original bill.','If the winner does not reply within 7 days, or the entry is not valid, we pick another winner.','We show the winner’s first name, initial and entry number on our website.']],
+ ['Using the voucher',['The voucher is worth AED 100 and can be spent on any food or drink on our menu.','It is valid for 30 days from the day we confirm the winner.','Use it at Khafayef Al Yasmeen, Ajman, for dine-in or takeaway. It cannot be used at other branches, or on Talabat, Noon or other delivery apps.','Show the voucher code and the phone number you entered with before you pay.','The voucher can be used once, for one bill. If the bill is more than AED 100, you pay the difference. If it is less, the rest is not refunded.','It cannot be exchanged for cash, or combined with another offer.']],
+ ['Your details',['We use your name, phone number, email and bill photo to check your entry, run the draw, contact you about your review and send the prize.','Your review is private. We use it to improve our food, service and place, and we do not post it on Google or anywhere else.','To see, correct or delete your details, call us on 050 703 0641. If you ask us to delete them before the draw, your entry is removed.']],
+ ['Changes',['We may change or stop the draw if we need to, or if the authorities ask us to. We will post any change on this page. Vouchers already confirmed stay valid.','UAE law applies to this draw.']]]},
+ar: {demo:'معاينة فقط. السحب غير متاح بعد.', title:'الشروط والأحكام', sub:'سحب التقييمات على قسيمة طعام بقيمة 100 درهم', enter:'اكتب تقييمك', permit:n => `رقم تصريح الحملة: ${n}.`, foot:'خفايف كافتيريا ومطعم، الياسمين، عجمان. مفتوح 24 ساعة.',
+ s:[
+ ['السحب',['ينظم السحب خفايف كافتيريا ومطعم، الياسمين، عجمان («خفايف» أو «نحن»).','يبدأ سحب جديد كل 10 أيام، وتعرض صفحة التقييم موعد إغلاق السحب الحالي. جميع الأوقات بتوقيت الإمارات.','لكل سحب فائز واحد يحصل على قسيمة طعام واحدة بقيمة 100 درهم.','يخضع السحب لموافقة دائرة التنمية الاقتصادية في عجمان ونلتزم بتعليماتها.']],
+ ['طريقة المشاركة',['امسح رمز QR أو افتح صفحة التقييم، ثم أدخل اسمك ورقم هاتفك وبريدك الإلكتروني وتقييمك، وأضف صورة الفاتورة.','يجب أن تكون الفاتورة من خفايف الياسمين وصادرة خلال 10 أيام قبل المشاركة. لا توجد رسوم إضافية للمشاركة.','تُستخدم كل فاتورة مرة واحدة. يمكنك المشاركة مجدداً بفاتورة جديدة، بحد أقصى 3 مشاركات في اليوم.','يجب ألا يقل عمر المشارك عن 18 سنة. لا يحق لموظفي خفايف وأفراد عائلاتهم المباشرين المشاركة.','لا نقبل المشاركات ذات البيانات غير الصحيحة، أو الفواتير غير الواضحة أو المعدّلة أو المستخدمة من قبل.']],
+ ['اختيار الفائز',['بعد إغلاق السحب نختار مشاركة صحيحة واحدة عشوائياً. لكل مشاركة صحيحة الفرصة نفسها.','لا يؤثر تقييمك أو تعليقك على فرصتك.','نتواصل مع الفائز بالهاتف أو واتساب أو البريد الإلكتروني، وقد نطلب منه إبراز الفاتورة الأصلية.','إذا لم يرد الفائز خلال 7 أيام، أو كانت المشاركة غير صحيحة، نختار فائزاً آخر.','ننشر الاسم الأول للفائز والحرف الأول من اسم العائلة ورقم المشاركة على موقعنا.']],
+ ['استخدام القسيمة',['قيمة القسيمة 100 درهم وتُستخدم لأي طعام أو مشروب من قائمتنا.','القسيمة صالحة لمدة 30 يوماً من يوم تأكيد الفائز.','تُستخدم في خفايف الياسمين، عجمان، داخل المطعم أو سفري. لا تُستخدم في الفروع الأخرى ولا عبر طلبات أو نون أو تطبيقات التوصيل الأخرى.','أبرز رمز القسيمة ورقم الهاتف الذي شاركت به قبل الدفع.','تُستخدم القسيمة مرة واحدة ولفاتورة واحدة. إذا زادت الفاتورة عن 100 درهم تدفع الفرق، وإذا قلّت فلا يُرد المتبقي.','لا تُستبدل القسيمة نقداً ولا تُجمع مع عرض آخر.']],
+ ['بياناتك',['نستخدم اسمك ورقم هاتفك وبريدك الإلكتروني وصورة الفاتورة للتحقق من مشاركتك وإجراء السحب والتواصل معك بشأن تقييمك وإرسال الجائزة.','تقييمك خاص. نستخدمه لتحسين طعامنا وخدمتنا ومكاننا، ولا ننشره على جوجل أو أي مكان آخر.','للاطلاع على بياناتك أو تصحيحها أو حذفها اتصل بنا على 0507030641. إذا طلبت حذفها قبل السحب تُلغى مشاركتك.']],
+ ['التغييرات',['يجوز لنا تغيير السحب أو إيقافه عند الحاجة أو إذا طلبت الجهات المختصة ذلك، وسننشر أي تغيير في هذه الصفحة. تبقى القسائم المؤكدة صالحة.','يخضع هذا السحب لقوانين دولة الإمارات العربية المتحدة.']]]}
+};
+function paint() {
+  base(); document.title = 'Khafayef: ' + T[lang].title;
+  const box = $('terms'); box.textContent = '';
+  T[lang].s.forEach(([h, items], i) => {
+    const h2 = document.createElement('h2'), ul = document.createElement('ul'); h2.textContent = h;
+    (i === 0 && KY.permit ? items.concat(T[lang].permit(KY.permit)) : items).forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
+    box.append(h2, ul);
+  });
+}
+$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('ky-lang', lang); } catch (e) {} paint(); };
+function base() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'; $('lang').lang = lang === 'ar' ? 'en' : 'ar';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[lang][e.dataset.t]);
+}
+$('demo').hidden = !!KY.endpoint;
+paint();
+</script>
+</body>
+</html>

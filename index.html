@@ -1092,6 +1092,26 @@
     </div>
   </section>
 
+  <!-- Review draw: settings in review/config.js -->
+  <style>
+    #review-draw{background:#0b0b0b;color:#fff;padding:44px 20px}#review-draw[hidden]{display:none}
+    #review-draw .rd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+    #review-draw img{width:112px;height:112px;flex:none}#review-draw .rd-t{flex:1 1 320px}
+    #review-draw h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.25;margin:0 0 8px;color:#f9c023;text-align:start}
+    #review-draw p{margin:0 0 4px;color:#fff}#review-draw .rd-win b{color:#f9c023}
+    #review-draw .rd-a{display:flex;gap:10px;flex-wrap:wrap}
+    #review-draw .rd-a a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #f9c023;color:#fff}
+    #review-draw .rd-a a:first-child{background:#f9c023;color:#0b0b0b}
+  </style>
+  <section id="review-draw" hidden>
+    <div class="rd">
+      <img src="review/logo.webp" alt="" width="112" height="112" loading="lazy">
+      <div class="rd-t"><h2>Review your visit. Win an AED&nbsp;100 food voucher.</h2><p>Tell us about the food and your experience, and add a photo of your bill.</p><p class="rd-date"></p><p class="rd-win" hidden></p></div>
+      <div class="rd-a"><a href="review/">Write a review</a><a href="review/winners.html">See the winners</a></div>
+    </div>
+  </section>
+
+
   <!-- ========== ABOUT SECTION ========== -->
   <section id="about" class="section about-section">
     <div class="container">
@@ -2144,5 +2164,7 @@
 
   <!-- Ahrefs Analytics -->
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="FzY06xL0stWvt3WeEnSezQ" async></script>
+  <script src="review/config.js" defer></script>
+  <script src="review/home.js" defer></script>
 </body>
 </html>

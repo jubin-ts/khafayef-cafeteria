@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<title>Khafayef: winners</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="draw.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div id="demo" role="note" hidden data-t="demo"></div>
+<header>
+  <div class="w">
+    <div class="bar">
+      <a href="../"><img src="logo.webp" alt="Khafayef" width="76" height="76"></a>
+      <button type="button" id="lang"></button>
+    </div>
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+  </div>
+  <div class="stage" aria-live="polite"><p id="l1"></p><p class="big" id="who"></p><p id="l2"></p><svg class="ridge" viewBox="0 0 600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 74V58C60 50 92 30 128 30c22 0 26 14 48 9C222 28 262 4 300 4c40 0 84 38 128 40 24 1 32-12 54-12 36 0 70 24 118 30v12Z"/></svg></div>
+</header>
+<main class="w">
+  <section id="all" hidden><h2 data-t="past"></h2><ul class="wins" id="wins"></ul></section>
+  <a class="send cta" href="./" data-t="enter" style="margin-bottom:16px"></a>
+  <p class="more"><a href="terms.html" data-t="terms"></a></p>
+</main>
+<footer><div class="w"><span data-t="foot"></span> <a href="tel:+971507030641"><bdi>050 703 0641</bdi></a></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+let lang = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
+try { lang = localStorage.getItem('ky-lang') || lang; } catch (e) {}
+const T = {
+en: {demo:'Preview only. The names here are samples.', title:'Our winners', sub:'One guest wins an AED 100 food voucher every 10 days.', past:'All winners', load:'Loading', none:'Who will be first?', noneSub:d => `The current draw closes at the end of ${d}.`,
+ fail:'Winners can’t be shown right now', failSub:'Check your internet and open the page again.', won:n => `Winner of draw ${n}`, entry:'Entry', range:(a, b) => `${a} to ${b}`, enter:'Review your visit and enter', terms:'Terms and conditions', foot:'Khafayef Cafeteria & Restaurant, Al Yasmeen, Ajman. Open 24/7.'},
+ar: {demo:'معاينة فقط. الأسماء هنا أمثلة.', title:'الفائزون', sub:'كل 10 أيام يفوز ضيف واحد بقسيمة طعام بقيمة 100 درهم.', past:'جميع الفائزين', load:'جارٍ التحميل', none:'من سيكون الأول؟', noneSub:d => `يُغلق السحب الحالي في نهاية يوم ${d}.`,
+ fail:'تعذّر عرض الفائزين الآن', failSub:'تحقق من الإنترنت وافتح الصفحة مرة أخرى.', won:n => `الفائز في السحب ${n}`, entry:'رقم المشاركة', range:(a, b) => `${a} إلى ${b}`, enter:'قيّم زيارتك وادخل السحب', terms:'الشروط والأحكام', foot:'خفايف كافتيريا ومطعم، الياسمين، عجمان. مفتوح 24 ساعة.'}
+};
+let list = null, failed = false;
+function paint() {
+  base(); const t = T[lang], w = list && list[0]; document.title = 'Khafayef: ' + t.title;
+  $('who').textContent = failed ? t.fail : !list ? t.load : w ? w.name : t.none;
+  $('l1').textContent = w ? t.won(w.draw) : '';
+  $('l2').textContent = failed ? t.failSub : !list ? '' : w ? t.entry + ' ' : t.noneSub(KY.day(KY.current(), true, lang));
+  if (w) { const b = document.createElement('bdi'); b.textContent = w.entry; $('l2').append(b); }
+  $('all').hidden = !(list && list.length > 1); $('wins').textContent = '';
+  (list || []).forEach(x => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'), e = document.createElement('bdi');
+    b.textContent = x.name; e.textContent = x.entry; s.append(t.range(KY.day(x.draw, false, lang), KY.day(x.draw, true, lang)) + ', ', e); li.append(b, s); $('wins').append(li); });
+}
+KY.winners().then(l => { list = l; }, () => { failed = true; }).then(paint);
+$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('ky-lang', lang); } catch (e) {} paint(); };
+function base() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'; $('lang').lang = lang === 'ar' ? 'en' : 'ar';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[lang][e.dataset.t]);
+}
+$('demo').hidden = !!KY.endpoint;
+paint();
+</script>
+</body>
+</html>
