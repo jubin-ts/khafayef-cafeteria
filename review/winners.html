@@ -21,7 +21,7 @@
     <h1 data-t="title"></h1>
     <p data-t="sub"></p>
   </div>
-  <div class="stage" aria-live="polite"><p id="l1"></p><p class="big" id="who"></p><p id="l2"></p><svg class="ridge" viewBox="0 0 600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 74V58C60 50 92 30 128 30c22 0 26 14 48 9C222 28 262 4 300 4c40 0 84 38 128 40 24 1 32-12 54-12 36 0 70 24 118 30v12Z"/></svg></div>
+  <div class="stage" aria-live="polite"><p id="l1"></p><p class="big" id="who" dir="auto"></p><p id="l2"></p><svg class="ridge" viewBox="0 0 600 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 74V58C60 50 92 30 128 30c22 0 26 14 48 9C222 28 262 4 300 4c40 0 84 38 128 40 24 1 32-12 54-12 36 0 70 24 118 30v12Z"/></svg></div>
 </header>
 <main class="w">
   <section id="all" hidden><h2 data-t="past"></h2><ul class="wins" id="wins"></ul></section>
@@ -48,7 +48,7 @@ function paint() {
   if (w) { const b = document.createElement('bdi'); b.textContent = w.entry; $('l2').append(b); }
   $('all').hidden = !(list && list.length > 1); $('wins').textContent = '';
   (list || []).forEach(x => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'), e = document.createElement('bdi');
-    b.textContent = x.name; e.textContent = x.entry; s.append(t.range(KY.day(x.draw, false, lang), KY.day(x.draw, true, lang)) + ', ', e); li.append(b, s); $('wins').append(li); });
+    b.dir = 'auto'; b.textContent = x.name; e.textContent = x.entry; s.append(t.range(KY.day(x.draw, false, lang), KY.day(x.draw, true, lang)) + ', ', e); li.append(b, s); $('wins').append(li); });
 }
 KY.winners().then(l => { list = l; }, () => { failed = true; }).then(paint);
 $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('ky-lang', lang); } catch (e) {} paint(); };

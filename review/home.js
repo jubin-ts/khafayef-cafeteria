@@ -8,6 +8,7 @@
   KY.winners().then(function (l) {
     if (!l.length) return;
     var p = box.querySelector('.rd-win'), b = document.createElement('b');
+    b.dir = 'auto';
     b.textContent = l[0].name;
     p.append(ar ? 'آخر فائز: ' : 'Latest winner: ', b);
     p.hidden = false;
